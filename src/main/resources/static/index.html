@@ -4,13 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Word Hunt Solver</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>Word Hunt Solver</h1>
-<label for="letters"></label><input id="letters" maxlength="16" placeholder="Enter 16 letters">
-<button id="solve">Solve</button>
-<p id="message"></p>
-<ul id="results"></ul>
+<main>
+    <h1>Word Hunt Solver</h1>
+    <p>Type your board row by row.</p>
+    <div id="board"></div>
+    <button id="solve">Solve board</button>
+    <p id="message" aria-live="polite"></p>
+    <ul id="results"></ul>
+</main>
 <script src="app.js"></script>
 </body>
 </html>

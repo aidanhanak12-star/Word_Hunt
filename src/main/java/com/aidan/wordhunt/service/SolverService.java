@@ -3,7 +3,9 @@ package com.aidan.wordhunt.service;
 import com.aidan.wordhunt.solver.GOAT_Engine;
 import com.aidan.wordhunt.solver.Trie;
 import org.springframework.core.io.ClassPathResource;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -19,18 +21,18 @@ public class SolverService  {
     public SolverService() throws IOException {
         var file = new ClassPathResource("Collins Scrabble Words (2019).txt");
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(file.getInputStream()))) {
-        String word;
-        while ((word = reader.readLine()) != null) {
-            word = word.trim().toLowerCase();
-            if(!word.matches("[a-z]{2,}")) continue;
-            trie.insert(word);
-        }
-        }
-        catch (IOException e) {
-            return;
+            String word;
+            while ((word = reader.readLine()) != null) {
+                word = word.trim().toLowerCase();
+                if(!word.matches("[a-z]{2,}")) continue;
+                trie.insert(word);
+            }
         }
     }
     public List<String> solve(String letters) {
+        if (letters == null || !letters.matches("[a-zA-Z]{16}")) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Enter exactly 16 letters");
+        }
         char[][] grid = new char[4][4];
         letters = letters.toLowerCase();
         char [] letter = letters.toCharArray();
@@ -46,5 +48,5 @@ public class SolverService  {
         list.sort((a,b) -> a.length() != b.length() ? a.length() - b.length() : a.compareTo(b));
         return list;
     }
-    }
+}
 

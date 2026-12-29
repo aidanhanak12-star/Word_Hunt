@@ -1,5 +1,6 @@
 package com.aidan.wordhunt.service;
 
+import com.aidan.wordhunt.solver.AnagramEngine;
 import com.aidan.wordhunt.solver.GOAT_Engine;
 import com.aidan.wordhunt.solver.Trie;
 import org.springframework.core.io.ClassPathResource;
@@ -18,6 +19,8 @@ import java.util.List;
 public class SolverService  {
     private final Trie trie = new Trie();
     private final GOAT_Engine engine = new GOAT_Engine();
+    private final AnagramEngine anagramEngine = new AnagramEngine();
+
     public SolverService() throws IOException {
         var file = new ClassPathResource("Collins Scrabble Words (2019).txt");
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(file.getInputStream()))) {
@@ -43,10 +46,25 @@ public class SolverService  {
                 index++;
             }
         }
-        HashSet<String> words = engine.findWords(grid, trie);
+        return sortWords(engine.findWords(grid, trie));
+    }
+
+    public List<String> anagrams(String letters) {
+        if (letters == null || !letters.matches("[a-zA-Z]{6,7}")) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Enter 6 or 7 letters");
+        }
+        return sortWords(anagramEngine.findWords(letters, trie));
+    }
+
+    private List<String> sortWords(HashSet<String> words) {
         ArrayList<String> list = new ArrayList<>(words);
-        list.sort((a,b) -> a.length() != b.length() ? a.length() - b.length() : a.compareTo(b));
+        list.sort((a, b) -> a.length() != b.length()
+                ? a.length() - b.length()
+                : a.compareTo(b));
         return list;
     }
+
+
+
 }
 

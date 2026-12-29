@@ -23,5 +23,9 @@ public class SolverController {
     public List<String> solve(@RequestBody SolveRequest request) {
         return solverService.solve(request.letters());
     }
+    @PostMapping("/anagrams")
+    public List<String> anagrams(@RequestBody SolveRequest request) {
+        return solverService.anagrams(request.letters());
+    }
 
 }

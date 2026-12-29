@@ -1,5 +1,17 @@
+function track(name) {
+    window.goatcounter?.count?.({ path: name, title: name, event: true });
+}
 function setupGame(id, tileCount, url) {
     const screen = document.getElementById(id);
+    const feedback = screen.querySelector(".feedback");
+
+    for (const button of feedback.querySelectorAll("button")) {
+        button.addEventListener("click", () => {
+            track(`${id}-${button.dataset.vote}`);
+            feedback.hidden = true;
+            message.textContent = "Thanks for the feedback!";
+        });
+    }
     const board = screen.querySelector(".board");
     const message = screen.querySelector(".message");
     const results = screen.querySelector(".results");
@@ -36,19 +48,29 @@ function setupGame(id, tileCount, url) {
 
     screen.querySelector(".solve").addEventListener("click", async () => {
         results.innerHTML = "";
-        message.textContent = "";
+        message.textContent = "Solving...";
+        feedback.hidden = true;
         const letters = tiles.map(tile => tile.value).join("");
 
-        const response = await fetch(url, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ letters })
-        });
+
+        let response;
+        try {
+            response = await fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ letters })
+            });
+        } catch {
+            message.textContent = "Couldn't reach the server. Try again.";
+            track(`${id}-error`);
+            return;
+        }
 
         if (!response.ok) {
             message.textContent = response.status === 400
                 ? "Check your letters and try again."
                 : `Something went wrong (status ${response.status}).`;
+            track(`${id}-error`);
             return;
         }
 
@@ -61,6 +83,8 @@ function setupGame(id, tileCount, url) {
             item.textContent = word;
             results.appendChild(item);
         }
+        track(`${id}-solved`);
+        feedback.hidden = false;
     });
 
     screen.querySelector(".reset").addEventListener("click", () => {
@@ -69,6 +93,7 @@ function setupGame(id, tileCount, url) {
         }
         results.innerHTML = "";
         message.textContent = "";
+        feedback.hidden = true;
         tiles[0].focus();
     });
 }

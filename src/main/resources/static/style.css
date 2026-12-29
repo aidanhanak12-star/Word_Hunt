@@ -116,3 +116,4 @@ button:focus-visible, .tile:focus { outline: 3px solid var(--chalk); outline-off
 .jumble i:nth-child(even) { transform: translateY(0.5rem) rotate(10deg); }
 [data-screen="hunt"] .art { background: #3f7d58; }
 [data-screen="unscramble"] .art { background: #8c4a3c; }
+.feedback button { border: 0; background: none; font-size: 1.5rem; }

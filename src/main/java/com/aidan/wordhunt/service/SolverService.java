@@ -22,7 +22,7 @@ public class SolverService  {
     private final AnagramEngine anagramEngine = new AnagramEngine();
 
     public SolverService() throws IOException {
-        var file = new ClassPathResource("Collins Scrabble Words (2019).txt");
+        var file = new ClassPathResource("enable1.txt");
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(file.getInputStream()))) {
             String word;
             while ((word = reader.readLine()) != null) {

@@ -26,7 +26,13 @@ function setupGame(id, tileCount, url) {
 
         board.appendChild(tile);
         tiles.push(tile);
+
     }
+    board.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+            screen.querySelector(".solve").click();
+        }
+    });
 
     screen.querySelector(".solve").addEventListener("click", async () => {
         results.innerHTML = "";

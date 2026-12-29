@@ -53,4 +53,27 @@ button.addEventListener("click", async () => {
         item.textContent = word;
         results.appendChild(item);
     }
+});   // closes the Solve click handler
+
+function showScreen(id) {
+    document.body.className = id;
+    for (const section of document.querySelectorAll("section")) {
+        section.hidden = section.id !== id;
+    }
+}
+for (const choice of document.querySelectorAll(".choice")) {
+    choice.addEventListener("click", () => showScreen(choice.dataset.screen));
+}
+
+for (const back of document.querySelectorAll(".back")) {
+    back.addEventListener("click", () => showScreen("menu"));
+}
+
+document.getElementById("reset").addEventListener("click", () => {
+    for (const tile of document.querySelectorAll(".tile")) {
+        tile.value = "";
+    }
+    results.innerHTML = "";
+    message.textContent = "";
+    document.querySelector(".tile").focus();
 });

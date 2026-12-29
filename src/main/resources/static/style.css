@@ -117,3 +117,12 @@ button:focus-visible, .tile:focus { outline: 3px solid var(--chalk); outline-off
 [data-screen="hunt"] .art { background: #3f7d58; }
 [data-screen="unscramble"] .art { background: #8c4a3c; }
 .feedback button { border: 0; background: none; font-size: 1.5rem; }
+.suggestions {
+    margin-top: 2.5rem;
+    padding: 1rem;
+    background: var(--panel);
+    border-radius: 1rem;
+}
+.suggestions h2 { margin: 0; font-size: 1.3rem; }
+.suggestions p { margin: 0.5rem 0; }
+.suggestions a { color: var(--chalk); font-weight: 600; overflow-wrap: anywhere; }
